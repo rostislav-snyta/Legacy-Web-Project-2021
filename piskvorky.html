@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="piskvorky.css">
+    <link rel="stylesheet" media="screen and (max-width: 600px)" href="piskvorkyMaly.css">
+    <script src="piskvorky.js" defer="true"></script>
+</head>
+<body>
+<div id="pravidla">Vítězství se dosáhne klasicky umístěním 5. stejných symbolů vedle sebe v libovolném směru. Symboly se do 
+    pole vkládají <b>dvojklikem</b>. Konec hry není oznámen ihned při dosažení požadované kombinace, ale až v případě, že po
+    dosažení vítězné kombinace dojde k dalšímu dvojkliku do pole...Vytvořeno na konci září 2021. 
+</div>
+<div id="konec"></div>
+<div id="button"><button onclick="window.location.reload();">HRÁT ZNOVU</button></div>
+<div id="grid" ondblclick="krizek(event)">
+    <div id="a1" class="ar1 ar11 ar37"></div>
+    <div id="a2" class="ar1 ar12 ar36"></div>
+    <div id="a3" class="ar1 ar13 ar35"></div>
+    <div id="a4" class="ar1 ar14 ar34"></div>
+    <div id="a5" class="ar1 ar15 ar21 ar33"></div>
+    <div id="a6" class="ar1 ar16 ar22 ar32"></div>
+    <div id="a7" class="ar1 ar17 ar23"></div>
+    <div id="a8" class="ar1 ar18 ar24"></div>
+    <div id="a9" class="ar1 ar19 ar25"></div>
+    <div id="a10" class="ar1 ar20 ar26"></div>
+    <div id="b1" class="ar2 ar11 ar38"></div>
+    <div id="b2" class="ar2 ar12 ar37"></div>
+    <div id="b3" class="ar2 ar13 ar36"></div>
+    <div id="b4" class="ar2 ar14 ar21 ar35"></div>
+    <div id="b5" class="ar2 ar15 ar22 ar34"></div>
+    <div id="b6" class="ar2 ar16 ar23 ar33"></div>
+    <div id="b7" class="ar2 ar17 ar24 ar32"></div>
+    <div id="b8" class="ar2 ar18 ar25"></div>
+    <div id="b9" class="ar2 ar19 ar26"></div>
+    <div id="b10" class="ar2 ar20 ar27"></div>
+    <div id="c1" class="ar3 ar11 ar39"></div>
+    <div id="c2" class="ar3 ar12 ar38"></div>
+    <div id="c3" class="ar3 ar13 ar21 ar37"></div>
+    <div id="c4" class="ar3 ar14 ar22 ar36"></div>
+    <div id="c5" class="ar3 ar15 ar23 ar35"></div>
+    <div id="c6" class="ar3 ar16 ar24 ar34"></div>
+    <div id="c7" class="ar3 ar17 ar25 ar33"></div>
+    <div id="c8" class="ar3 ar18 ar26 ar32"></div>
+    <div id="c9" class="ar3 ar19 ar27"></div>
+    <div id="c10" class="ar3 ar20 ar28"></div>
+    <div id="d1" class="ar4 ar11 ar40"></div>
+    <div id="d2" class="ar4 ar12 ar21 ar39"></div>
+    <div id="d3" class="ar4 ar13 ar22 ar38"></div>
+    <div id="d4" class="ar4 ar14 ar23 ar37"></div>
+    <div id="d5" class="ar4 ar15 ar24 ar36"></div>
+    <div id="d6" class="ar4 ar16 ar25 ar35"></div>
+    <div id="d7" class="ar4 ar17 ar26 ar34"></div>
+    <div id="d8" class="ar4 ar18 ar27 ar33"></div>
+    <div id="d9" class="ar4 ar19 ar28 ar32"></div>
+    <div id="d10" class="ar4 ar20 ar29"></div>
+    <div id="e1" class="ar5 ar11 ar21 ar41"></div>
+    <div id="e2" class="ar5 ar12 ar22 ar40"></div>
+    <div id="e3" class="ar5 ar13 ar23 ar39"></div>
+    <div id="e4" class="ar5 ar14 ar24 ar38"></div>
+    <div id="e5" class="ar5 ar15 ar25 ar37"></div>
+    <div id="e6" class="ar5 ar16 ar26 ar36"></div>
+    <div id="e7" class="ar5 ar17 ar27 ar35"></div>
+    <div id="e8" class="ar5 ar18 ar28 ar34"></div>
+    <div id="e9" class="ar5 ar19 ar29 ar33"></div>
+    <div id="e10" class="ar5 ar20 ar30 ar32"></div>
+    <div id="f1" class="ar6 ar11 ar22 ar42"></div>
+    <div id="f2" class="ar6 ar12 ar23 ar41"></div>
+    <div id="f3" class="ar6 ar13 ar24 ar40"></div>
+    <div id="f4" class="ar6 ar14 ar25 ar39"></div>
+    <div id="f5" class="ar6 ar15 ar26 ar38"></div>
+    <div id="f6" class="ar6 ar16 ar27 ar37"></div>
+    <div id="f7" class="ar6 ar17 ar28 ar36"></div>
+    <div id="f8" class="ar6 ar18 ar29 ar35"></div>
+    <div id="f9" class="ar6 ar19 ar30 ar34"></div>
+    <div id="f10" class="ar6 ar20 ar31 ar33"></div>
+    <div id="g1" class="ar7 ar11 ar23"></div>
+    <div id="g2" class="ar7 ar12 ar24 ar42"></div>
+    <div id="g3" class="ar7 ar13 ar25 ar41"></div>
+    <div id="g4" class="ar7 ar14 ar26 ar40"></div>
+    <div id="g5" class="ar7 ar15 ar27 ar39"></div>
+    <div id="g6" class="ar7 ar16 ar28 ar38"></div>
+    <div id="g7" class="ar7 ar17 ar29 ar37"></div>
+    <div id="g8" class="ar7 ar18 ar30 ar36"></div>
+    <div id="g9" class="ar7 ar19 ar31 ar35"></div>
+    <div id="g10" class="ar7 ar20 ar34"></div>
+    <div id="h1" class="ar8 ar11 ar24"></div>
+    <div id="h2" class="ar8 ar12 ar25"></div>
+    <div id="h3" class="ar8 ar13 ar26 ar42"></div>
+    <div id="h4" class="ar8 ar14 ar27 ar41"></div>
+    <div id="h5" class="ar8 ar15 ar28 ar40"></div>
+    <div id="h6" class="ar8 ar16 ar29 ar39"></div>
+    <div id="h7" class="ar8 ar17 ar30 ar38"></div>
+    <div id="h8" class="ar8 ar18 ar31 ar37"></div>
+    <div id="h9" class="ar8 ar19 ar36"></div>
+    <div id="h10" class="ar8 ar20 ar35"></div>
+    <div id="i1" class="ar9 ar11 ar25"></div>
+    <div id="i2" class="ar9 ar12 ar26"></div>
+    <div id="i3" class="ar9 ar13 ar27"></div>
+    <div id="i4" class="ar9 ar14 ar28 ar42"></div>
+    <div id="i5" class="ar9 ar15 ar29 ar41"></div>
+    <div id="i6" class="ar9 ar16 ar30 ar40"></div>
+    <div id="i7" class="ar9 ar17 ar31 ar39"></div>
+    <div id="i8" class="ar9 ar18 ar38"></div>
+    <div id="i9" class="ar9 ar19 ar37"></div>
+    <div id="i10" class="ar9 ar20 ar36"></div>
+    <div id="j1" class="ar10 ar11 ar26"></div>
+    <div id="j2" class="ar10 ar12 ar27"></div>
+    <div id="j3" class="ar10 ar13 ar28"></div>
+    <div id="j4" class="ar10 ar14 ar29"></div>
+    <div id="j5" class="ar10 ar15 ar30 ar42"></div>
+    <div id="j6" class="ar10 ar16 ar31 ar41"></div>
+    <div id="j7" class="ar10 ar17 ar40"></div>
+    <div id="j8" class="ar10 ar18 ar39"></div>
+    <div id="j9" class="ar10 ar19 ar38"></div>
+    <div id="j10" class="ar10 ar20 ar37"></div>
+</div>    
+</body>
+</html>

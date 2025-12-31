@@ -1,0 +1,29 @@
+* {
+    font-size: clamp(7.6pt, 3vmin, 9.6pt);
+}
+
+.odebrat {
+    display: none;
+}
+
+#fl {
+    display: flex;
+    flex-direction: column;
+}
+
+#fl td {
+    text-align: justify;
+    height: auto;
+}
+
+.sirka, table {
+    width: 100vw;
+}
+
+button {
+    border: none;
+}
+
+.justif {
+    text-align: justify;
+}

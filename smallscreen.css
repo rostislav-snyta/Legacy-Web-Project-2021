@@ -1,0 +1,100 @@
+*{
+    box-sizing:border-box;
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    background-color: rgb(112, 255, 255);
+    background-image: linear-gradient(to bottom right, rgb(112, 255, 255), white, rgb(112, 255, 255), white, rgb(112, 255, 255), white);
+    background-attachment: fixed;
+    font-family: "Times New Roman", Times, serif;
+}
+
+#container {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    height: 100vh;
+    justify-content: space-between;
+    border-top: 4vh solid black;
+}
+
+#header {
+    order: 1;
+    padding: 2vmin;
+}
+
+#czech, #english{
+    text-decoration: none;
+    font-size: clamp(1rem, 3vh, 4.5rem);
+}
+
+#czech {
+    margin-right: 5px;
+}
+
+#english {
+    margin-left: 5px;
+    background: chartreuse;
+}
+
+#introduction {
+    order: 2;
+    text-align: justify;
+    font-size: clamp(1rem, 3vh, 4.5rem);
+    margin: 1px 8px;
+}
+
+i {
+    font-size: clamp(0.7rem, 2.5vh, 4rem);
+}
+
+img {
+    display: none;
+}
+
+#list{
+    order: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-self: center;
+}
+
+#list a {
+    text-decoration: none;
+    font-size: clamp(0.7rem, 3vh, 4.5rem);
+    border-radius: 10%;
+    background: rgb(241, 78, 206);
+    box-shadow: 2px -2px 2px grey;
+    color: white;
+    margin: 1vmin;
+}
+
+#list a:hover {
+    background: chartreuse;
+}
+#list a:focus {
+    background: chartreuse;
+}
+
+#welcome {
+    display: none;
+}
+
+#footer {
+    order: 4;
+    text-align: center;
+    font-size: clamp(0.5rem, 2vh, 0.8rem);
+    width: 100%;
+    background: rgb(201, 199, 117);
+    padding: 2px;
+    border-bottom: 4vh solid black;
+    padding: 1vh;
+}
+
+
+
+
+

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulačka</title>
+    <link rel="stylesheet" href="kalk.css">
+    <script src="big.js"></script>
+    <script src="kalk.js" defer="true"> </script>
+</head>
+<body>    
+    
+<div class="btnbg">
+    <p id="mycomment" style="width: 100vw;">Kalkulačka je plně funkční jak pro použití myši, tak klávesnice. 
+        Tlačítko Del1 vyvoláte klávesou d a tlačítko Delete vyvoláte klávesou D. Problém s kalkulací desetinných míst jsem 
+        vyřešil pomocí big.js library. Kalkulačka pracuje tak, že operace provádí v pořadí, jak jsou uvedeny na displeji. 
+        Neupřednostňuje tedy * a / před + a -. Čili například 2 + 3 * 4 vypočítává jako (2 + 3) * 4, nikoli jako 
+        2 + (3 * 4). Kalkulačku jsem tvořil čistě vlastním kódem v září 2021, později jsem ještě udělal určité úpravy.
+    </p>
+    
+    <div id="vycentrovat">       
+        <div class="grid" >
+            <div id="displej">0</div>  
+            <button id="zero" class="cisla" onclick="funkce0()">0</button>  
+            <button id="one" class="cisla" onclick="funkce1az9(event)">1</button>
+            <button id="two" class="cisla" onclick="funkce1az9(event)">2</button>
+            <button id="three" class="cisla" onclick="funkce1az9(event)">3</button>
+            <button id="four" class="cisla" onclick="funkce1az9(event)">4</button>
+            <button id="five"  class="cisla" onclick="funkce1az9(event)">5</button>
+            <button id="six" class="cisla" onclick="funkce1az9(event)">6</button>
+            <button id="seven" class="cisla" onclick="funkce1az9(event)">7</button>
+            <button id="eight" class="cisla" onclick="funkce1az9(event)">8</button>
+            <button id="nine" class="cisla" onclick="funkce1az9(event)">9</button>
+            <button id="plus" onclick="multPlusDiv(event)"> + </button>
+            <button id="multiply" onclick="multPlusDiv(event)"> * </button>
+            <button id="divide" onclick="multPlusDiv(event)"> / </button>
+            <button id="minus" onclick="minus()">-</button>
+            <button id="decimal" onclick="decimal()">.</button>
+            <button id="equals" onclick="equals()">=</button>
+            <button id="del1" onclick="del1()">Del1</button>
+            <button id="delAll" onclick="delAll()">Delete</button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
